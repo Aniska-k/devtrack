@@ -1,13 +1,19 @@
-import app from "./app.js";
+import { createApp } from "./app.js";
 import { connectToDatabase } from "./db/connect.js";
 import { env } from "./config/env.js";
 import mongoose from "mongoose";
 
 async function startServer(): Promise<void> {
   await connectToDatabase();
+  const production = env.NODE_ENV === "production";
+  const app = createApp(env.JWT_SECRET, production, undefined, undefined, undefined, undefined, undefined, {
+    rateLimitAuth: production,
+    trustProxyHops: env.TRUST_PROXY_HOPS,
+  });
 
-  const server = app.listen(env.PORT, "127.0.0.1", () => {
-    console.log(`DevTrack API listening on http://127.0.0.1:${env.PORT}`);
+  const server = app.listen(env.PORT, env.HOST, () => {
+    const displayHost = env.HOST.includes(":") ? `[${env.HOST}]` : env.HOST;
+    console.log(`DevTrack API listening on http://${displayHost}:${env.PORT}`);
   });
 
   const shutdown = (signal: NodeJS.Signals) => {

@@ -1,26 +1,7 @@
 import { config as loadDotEnv } from "dotenv";
-import { z } from "zod";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { parseEnvironment } from "./schema.js";
 
-loadDotEnv();
-
-const environmentSchema = z.object({
-  NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
-  PORT: z.coerce.number().int().min(1).max(65535).default(3001),
-  MONGODB_URI: z
-    .string()
-    .url()
-    .refine((value) => value.startsWith("mongodb+srv://"), {
-      message: "Must be a MongoDB Atlas SRV URI beginning with mongodb+srv://",
-    }),
-});
-
-const parsedEnvironment = environmentSchema.safeParse(process.env);
-
-if (!parsedEnvironment.success) {
-  const details = parsedEnvironment.error.issues
-    .map((issue) => `${issue.path.join(".")}: ${issue.message}`)
-    .join("\n");
-  throw new Error(`Invalid API environment configuration:\n${details}`);
-}
-
-export const env = parsedEnvironment.data;
+loadDotEnv({ path: resolve(dirname(fileURLToPath(import.meta.url)), "../../.env") });
+export const env = parseEnvironment(process.env);
