@@ -142,7 +142,8 @@ export class MongoWorkspaceStore implements WorkspaceStore {
   ): Promise<"added" | "duplicate" | "missing-user" | "missing-workspace"> {
     const user = await User.findOne({ email }).select("name email").exec();
     if (!user) return "missing-user";
-    const workspace = await Workspace.findById(workspaceId).select("members").exec();
+    const workspace = await Workspace.findById(workspaceId).select("members")
+      .lean<{ members: Array<{ userId: Types.ObjectId }> }>().exec();
     if (!workspace) return "missing-workspace";
     if (workspace.members.some((member) => member.userId.toString() === user.id)) return "duplicate";
     const result = await Workspace.updateOne(
@@ -218,7 +219,8 @@ export class MongoWorkspaceStore implements WorkspaceStore {
 
   async projectMembersBelongToWorkspace(workspaceId: string, memberIds: string[]): Promise<boolean> {
     if (!memberIds.length) return true;
-    const workspace = await Workspace.findById(workspaceId).select("members.userId").exec();
+    const workspace = await Workspace.findById(workspaceId).select("members.userId")
+      .lean<{ members: Array<{ userId: Types.ObjectId }> }>().exec();
     if (!workspace) return false;
     const existing = new Set(workspace.members.map((member) => member.userId.toString()));
     return memberIds.every((id) => existing.has(id));
