@@ -33,6 +33,15 @@ export type ProjectView = {
 };
 
 export type WorkspaceInput = { name: string; description: string };
+type WorkspaceRecord = {
+  _id: Types.ObjectId;
+  name: string;
+  description: string;
+  ownerId: Types.ObjectId;
+  members: Array<{ userId: Types.ObjectId; role: WorkspaceRole }>;
+  createdAt: Date;
+  updatedAt: Date;
+};
 export type ProjectInput = {
   name: string;
   description: string;
@@ -63,18 +72,10 @@ function objectId(value: string): Types.ObjectId {
 }
 
 export class MongoWorkspaceStore implements WorkspaceStore {
-  private summary(workspace: {
-    id: string;
-    name: string;
-    description: string;
-    ownerId: Types.ObjectId;
-    members: Array<{ userId: Types.ObjectId; role: WorkspaceRole }>;
-    createdAt: Date;
-    updatedAt: Date;
-  }, userId: string): WorkspaceSummary {
+  private summary(workspace: WorkspaceRecord, userId: string): WorkspaceSummary {
     const currentMember = workspace.members.find((member) => member.userId.toString() === userId);
     return {
-      id: workspace.id,
+      id: workspace._id.toString(),
       name: workspace.name,
       description: workspace.description,
       ownerId: workspace.ownerId.toString(),
@@ -91,23 +92,24 @@ export class MongoWorkspaceStore implements WorkspaceStore {
       ownerId,
       members: [{ userId: ownerId, role: "owner" }],
     });
-    return this.summary(workspace, ownerId);
+    return this.summary(workspace.toObject(), ownerId);
   }
 
   async listWorkspaces(userId: string): Promise<WorkspaceSummary[]> {
-    const workspaces = await Workspace.find({ "members.userId": userId }).sort({ updatedAt: -1 }).exec();
+    const workspaces = await Workspace.find({ "members.userId": userId }).sort({ updatedAt: -1 }).lean().exec();
     return workspaces.map((workspace) => this.summary(workspace, userId));
   }
 
   async getRole(workspaceId: string, userId: string): Promise<WorkspaceRole | null> {
     const workspace = await Workspace.findOne({ _id: workspaceId, "members.userId": userId })
       .select("members")
+      .lean()
       .exec();
     return workspace?.members.find((member) => member.userId.toString() === userId)?.role ?? null;
   }
 
   async getWorkspace(workspaceId: string, userId: string): Promise<WorkspaceDetail | null> {
-    const workspace = await Workspace.findOne({ _id: workspaceId, "members.userId": userId }).exec();
+    const workspace = await Workspace.findOne({ _id: workspaceId, "members.userId": userId }).lean().exec();
     if (!workspace) return null;
     const users = await User.find({ _id: { $in: workspace.members.map((member) => member.userId) } })
       .select("name email")
@@ -142,8 +144,7 @@ export class MongoWorkspaceStore implements WorkspaceStore {
   ): Promise<"added" | "duplicate" | "missing-user" | "missing-workspace"> {
     const user = await User.findOne({ email }).select("name email").exec();
     if (!user) return "missing-user";
-    const workspace = await Workspace.findById(workspaceId).select("members")
-      .lean<{ members: Array<{ userId: Types.ObjectId }> }>().exec();
+    const workspace = await Workspace.findById(workspaceId).select("members").lean().exec();
     if (!workspace) return "missing-workspace";
     if (workspace.members.some((member) => member.userId.toString() === user.id)) return "duplicate";
     const result = await Workspace.updateOne(
@@ -219,8 +220,7 @@ export class MongoWorkspaceStore implements WorkspaceStore {
 
   async projectMembersBelongToWorkspace(workspaceId: string, memberIds: string[]): Promise<boolean> {
     if (!memberIds.length) return true;
-    const workspace = await Workspace.findById(workspaceId).select("members.userId")
-      .lean<{ members: Array<{ userId: Types.ObjectId }> }>().exec();
+    const workspace = await Workspace.findById(workspaceId).select("members.userId").lean().exec();
     if (!workspace) return false;
     const existing = new Set(workspace.members.map((member) => member.userId.toString()));
     return memberIds.every((id) => existing.has(id));
