@@ -2,6 +2,7 @@
   "name": "devtrack",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "npm@10.9.9",
   "workspaces": [
     "apps/web",
     "apps/api"
@@ -15,6 +16,6 @@
     "concurrently": "^9.1.2"
   },
   "engines": {
-    "node": ">=20.19.0"
+    "node": "22.x"
   }
 }

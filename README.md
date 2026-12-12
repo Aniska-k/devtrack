@@ -26,7 +26,7 @@ The frontend uses relative `/api/...` requests. Vite proxies these to the local 
 
 ## Prerequisites
 
-- Node.js 20.19 or newer
+- Node.js 22.24.0 (the repository pin is in `.node-version`)
 - npm
 - A MongoDB Atlas cluster and database user for local API development
 
@@ -102,3 +102,5 @@ All protected routes use the HTTP-only session cookie and enforce workspace memb
 No screenshots or demo recordings are currently included in the repository. Add genuine screenshots of the login, dashboard, project issues, and mobile navigation if the submission rubric requests visual evidence.
 
 The API binds to `HOST` and `PORT`; use `HOST=127.0.0.1` for local development and configure the hosting platform's required public interface (commonly `0.0.0.0`) for a public service. A public deployment also needs a frontend/API routing setup that preserves same-origin `/api` requests and secure cookies, correct `TRUST_PROXY_HOPS`, production environment variables, a suitable Atlas network path, and a live deployment smoke test. Do not use the development cluster or unrestricted Atlas access for production.
+
+The Render Blueprint in `render.yaml` pins Node.js 22.24.0, binds the API to `0.0.0.0`, and builds the API from the monorepo root. Its build command uses `npm ci --include=dev` because TypeScript, `@types/node`, `@types/express`, and `@types/jsonwebtoken` are build-time development dependencies. A production `NODE_ENV` otherwise makes npm omit those packages during a plain `npm ci`. Supply the Atlas `MONGODB_URI` when configuring the Blueprint; Render generates `JWT_SECRET`.

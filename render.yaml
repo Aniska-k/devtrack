@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: devtrack-api
+    runtime: node
+    rootDir: .
+    buildCommand: npm ci --include=dev && npm run build --workspace @devtrack/api
+    startCommand: npm run start --workspace @devtrack/api
+    healthCheckPath: /api/v1/health/live
+    envVars:
+      - key: NODE_VERSION
+        value: 22.24.0
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
