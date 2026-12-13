@@ -80,6 +80,24 @@ npm run build
 
 The application was also tested against the deployed backend and MongoDB Atlas configuration.
 
+CodeZero Development Experience
+
+CodeZero was used as an AI-assisted development tool throughout the development of DevTrack.
+
+The following are examples of tasks completed with CodeZero:
+
+1. Project Scaffolding: Set up the MERN monorepo structure using npm workspaces, React, Vite, TypeScript, Express, and Mongoose.
+
+2. Authentication: Implemented user registration, login, logout, password hashing, JWT authentication, and HTTP-only cookie handling.
+
+3. Workspace & Project Management: Developed workspace and project CRUD operations with role-based access control for owners, admins, and members.
+
+4. Issue Tracking: Implemented issue creation, assignment, status and priority management, comments, filtering, and member-specific permissions.
+
+5. Dashboard & Activity Tracking: Built dashboard statistics, project completion tracking, workspace-wide issue search, and recent activity tracking.
+
+CodeZero also assisted with debugging, implementation improvements, and build verification during development.
+
 Project Structure
 
 devtrack/
