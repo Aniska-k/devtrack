@@ -50,6 +50,19 @@ Authentication & Validation
 - bcrypt
 - Zod
 
+Architecture
+
+DevTrack follows a client-server architecture using a monorepo structure.
+
+- Frontend: React and TypeScript provide the user interface, with Vite handling development and production builds.
+- Backend: Node.js and Express.js provide REST API endpoints for authentication, workspaces, projects, issues, comments, and activity tracking.
+- Database: MongoDB stores application data, with Mongoose managing database models and operations.
+- Authentication: JWT-based authentication using HTTP-only cookies.
+- Validation: Zod validates incoming API requests.
+- Authorization: Role-based access control ensures users can perform only the actions permitted by their workspace roles.
+
+The frontend communicates with the backend through API requests, while the backend handles business logic and database operations.
+
 Project Structure
 
 devtrack/
