@@ -1,16 +1,12 @@
-﻿# DevTrack – Project & Issue Management Platform
+##DevTrack – Project & Issue Management Platform
 
-DevTrack is a full-stack project and issue management application designed to help teams organize projects, track issues, assign responsibilities, and monitor development progress through a centralized workspace.
+DevTrack is a full-stack project and issue management application designed to help development teams organize projects, track issues, assign responsibilities, collaborate, and monitor progress through a centralized workspace.
 
-Live Demo
+Live Demo: "Open DevTrack" (https://devtrack-woad-eta.vercel.app/app)
 
-Try DevTrack: "https://devtrack-woad-eta.vercel.app/app" (https://devtrack-woad-eta.vercel.app/app)
+##Features
 
-The application is deployed using Vercel, Render, and MongoDB Atlas.
-
-Features
-
-- Authentication: Secure user registration and login.
+- Authentication: Secure user registration, login, and logout.
 - Workspace Management: Create workspaces and manage team members.
 - Role-Based Access Control: Owner, admin, and member permissions.
 - Project Management: Create, view, update, and delete projects.
@@ -20,139 +16,127 @@ Features
 - Dashboard: View project statistics, issue summaries, and progress.
 - My Issues: Track issues assigned to the logged-in user.
 - Activity Tracking: Monitor recent workspace activity.
-- Search & Filtering: Find issues across workspaces.
-- Responsive UI: Access the application across different screen sizes.
+- Search & Filtering: Search and filter issues across workspaces.
+- Responsive Interface: Access the application across different screen sizes.
 
-Tech Stack
+##Tech Stack
 
-Frontend
+Category| Technologies
+Frontend| React, TypeScript, Vite, CSS
+Backend| Node.js, Express.js, TypeScript
+Database| MongoDB, Mongoose
+Authentication| JWT, HTTP-only Cookies, bcrypt
+Validation| Zod
+Deployment| Vercel, Render
+Database Hosting| MongoDB Atlas
 
-- React
-- TypeScript
-- Vite
-- CSS
+##Architecture
 
-Backend
+DevTrack follows a client-server architecture within a monorepo structure.
 
-- Node.js
-- Express.js
-- TypeScript
-
-Database
-
-- MongoDB
-- Mongoose
-
-Authentication & Validation
-
-- JWT
-- HTTP-only Cookies
-- bcrypt
-- Zod
-
-Architecture
-
-DevTrack follows a client-server architecture using a monorepo structure.
-
-- Frontend: React and TypeScript provide the user interface, with Vite handling development and production builds.
+- Frontend: React and TypeScript provide the user interface, with Vite managing development and production builds.
 - Backend: Node.js and Express.js provide REST API endpoints for authentication, workspaces, projects, issues, comments, and activity tracking.
-- Database: MongoDB stores application data, with Mongoose managing database models and operations.
+- Database: MongoDB stores application data, with Mongoose handling database models and persistence.
 - Authentication: JWT-based authentication using HTTP-only cookies.
 - Validation: Zod validates incoming API requests.
-- Authorization: Role-based access control ensures users can perform only the actions permitted by their workspace roles.
+- Authorization: Role-based access control ensures users can perform only actions permitted by their workspace roles.
 
-The frontend communicates with the backend through API requests, while the backend handles business logic and database operations.
+The frontend communicates with the backend through API requests. The backend handles business logic, authorization, validation, and database operations.
 
-Testing & Verification
-
-The application was verified through the following checks:
-
-- API Tests: Six API tests passed.
-- MongoDB Atlas Integration: Verified authentication, workspace, project, issue, activity, and member-removal cleanup flows.
-- TypeScript: Type checking passed for frontend and backend.
-- Production Build: Frontend and backend production builds completed successfully.
-- Code Quality: Git diff whitespace and formatting checks passed.
-
-Verification Commands
-
-npm run typecheck
-npm run build
-
-The application was also tested against the deployed backend and MongoDB Atlas configuration.
-
-CodeZero Development Experience
-
-CodeZero was used as an AI-assisted development tool throughout the development of DevTrack.
-
-The following are examples of tasks completed with CodeZero:
-
-1. Project Scaffolding: Set up the MERN monorepo structure using npm workspaces, React, Vite, TypeScript, Express, and Mongoose.
-
-2. Authentication: Implemented user registration, login, logout, password hashing, JWT authentication, and HTTP-only cookie handling.
-
-3. Workspace & Project Management: Developed workspace and project CRUD operations with role-based access control for owners, admins, and members.
-
-4. Issue Tracking: Implemented issue creation, assignment, status and priority management, comments, filtering, and member-specific permissions.
-
-5. Dashboard & Activity Tracking: Built dashboard statistics, project completion tracking, workspace-wide issue search, and recent activity tracking.
-
-CodeZero also assisted with debugging, implementation improvements, and build verification during development.
-
-Project Structure
+##Project Structure
 
 devtrack/
 ├── apps/
-│   ├── web/       # React frontend
-│   └── api/       # Express backend
-├── screenshots/  # Application screenshots
-├── package.json
+│   ├── web/             # React frontend
+│   └── api/             # Express backend
+├── screenshots/         # Application screenshots
+├── package.json         # Root workspace configuration
 └── README.md
 
 Getting Started
 
-Prerequisites
+##Prerequisites
 
 - Node.js 20.19 or later
 - npm
-- MongoDB Atlas account or MongoDB instance
+- MongoDB Atlas account or a MongoDB instance
 
-Installation
+##Installation
 
-1. Clone the repository:
+1. Clone the repository
 
 git clone https://github.com/Aniska-k/devtrack.git
 
-2. Navigate to the project:
+2. Navigate to the project directory
 
 cd devtrack
 
-3. Install dependencies:
+3. Install dependencies
 
 npm install
 
-4. Configure the environment variables using the provided ".env.example" file in "apps/api".
+4. Configure environment variables
 
-5. Start the development servers:
+- Refer to "apps/api/.env.example".
+- Create an "apps/api/.env" file.
+- Configure the required MongoDB connection string and authentication environment variables.
+- Keep secret values private and never commit your ".env" file.
+
+5. Start the development servers
 
 npm run dev
 
-Build
+Build and Type Checking
 
-To build the application:
+Run TypeScript checks:
+
+npm run typecheck
+
+Build the frontend and backend:
 
 npm run build
 
-Screenshots
+##Testing & Verification
 
-Application screenshots are available in the ""screenshots"" (screenshots/) folder.
+The project was verified through automated tests, database integration checks, and production build checks.
 
-Deployment
+- API Tests: 11 API tests passed in the final integration test suite.
+- MongoDB Atlas Integration: Verified database connectivity and application flows involving authentication, workspaces, projects, issues, activity, and member-removal cleanup.
+- TypeScript: Type checking passed for the frontend and backend.
+- Production Build: Frontend and backend production builds completed successfully.
+- Deployment: Backend deployment on Render and frontend deployment on Vercel were verified.
 
-The application is deployed using:
+##CodeZero Development Experience
 
-- Vercel – Frontend hosting
-- Render – Backend hosting
-- MongoDB Atlas – Database hosting
+CodeZero was used as an AI-assisted development tool throughout the development of DevTrack. Development was carried out in smaller implementation phases, with code review, debugging, testing, and verification.
+
+Examples of tasks completed with CodeZero:
+
+1. Project Scaffolding: Established the MERN monorepo using npm workspaces, React, Vite, TypeScript, Express, and Mongoose.
+
+2. Authentication: Implemented registration, login, logout, password hashing, JWT authentication, and HTTP-only cookie handling.
+
+3. Workspace & Project Management: Developed workspace and project CRUD operations with role-based access control.
+
+4. Issue Tracking: Implemented issue creation, assignment, status and priority management, comments, filtering, and member-specific permissions.
+
+5. Dashboard & Activity Tracking: Developed dashboard statistics, project completion tracking, workspace-wide issue search, and recent activity tracking.
+
+CodeZero also assisted with debugging, resolving implementation issues, improving existing functionality, and verifying production builds.
+
+##Screenshots
+
+Application screenshots are available in the ""screenshots"" (screenshots/) directory.
+
+##Deployment
+
+The application uses the following services:
+
+- Frontend: "Vercel" (https://vercel.com/)
+- Backend: "Render" (https://render.com/)
+- Database: "MongoDB Atlas" (https://www.mongodb.com/atlas)
+
+Live Application: "https://devtrack-woad-eta.vercel.app/app" (https://devtrack-woad-eta.vercel.app/app)
 
 Author
 
@@ -160,7 +144,7 @@ Aniska K
 
 B.Tech Information Technology Student
 
-GitHub: "Aniska-k" (https://github.com/Aniska-k)
+- GitHub: "Aniska-k" (https://github.com/Aniska-k)
 
 ---
 
