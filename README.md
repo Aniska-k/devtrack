@@ -63,6 +63,23 @@ DevTrack follows a client-server architecture using a monorepo structure.
 
 The frontend communicates with the backend through API requests, while the backend handles business logic and database operations.
 
+Testing & Verification
+
+The application was verified through the following checks:
+
+- API Tests: Six API tests passed.
+- MongoDB Atlas Integration: Verified authentication, workspace, project, issue, activity, and member-removal cleanup flows.
+- TypeScript: Type checking passed for frontend and backend.
+- Production Build: Frontend and backend production builds completed successfully.
+- Code Quality: Git diff whitespace and formatting checks passed.
+
+Verification Commands
+
+npm run typecheck
+npm run build
+
+The application was also tested against the deployed backend and MongoDB Atlas configuration.
+
 Project Structure
 
 devtrack/
