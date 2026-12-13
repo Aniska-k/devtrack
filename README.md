@@ -2,6 +2,12 @@
 
 DevTrack is a full-stack project and issue management application designed to help teams organize projects, track issues, assign responsibilities, and monitor development progress through a centralized workspace.
 
+Live Demo
+
+Try DevTrack: "https://devtrack-woad-eta.vercel.app/app" (https://devtrack-woad-eta.vercel.app/app)
+
+The application is deployed using Vercel, Render, and MongoDB Atlas.
+
 Features
 
 - Authentication: Secure user registration and login.
