@@ -1,1 +1,113 @@
-﻿# DevTrack
+﻿# DevTrack – Project & Issue Management Platform
+
+DevTrack is a full-stack project and issue management application designed to help teams organize projects, track issues, assign responsibilities, and monitor development progress through a centralized workspace.
+
+Features
+
+- Authentication: Secure user registration and login.
+- Workspace Management: Create workspaces and manage team members.
+- Role-Based Access Control: Owner, admin, and member permissions.
+- Project Management: Create, view, update, and delete projects.
+- Issue Tracking: Create, assign, update, and manage issues.
+- Priority & Status Management: Organize issues by priority and status.
+- Comments: Collaborate through issue discussions.
+- Dashboard: View project statistics, issue summaries, and progress.
+- My Issues: Track issues assigned to the logged-in user.
+- Activity Tracking: Monitor recent workspace activity.
+- Search & Filtering: Find issues across workspaces.
+- Responsive UI: Access the application across different screen sizes.
+
+Tech Stack
+
+Frontend
+
+- React
+- TypeScript
+- Vite
+- CSS
+
+Backend
+
+- Node.js
+- Express.js
+- TypeScript
+
+Database
+
+- MongoDB
+- Mongoose
+
+Authentication & Validation
+
+- JWT
+- HTTP-only Cookies
+- bcrypt
+- Zod
+
+Project Structure
+
+devtrack/
+├── apps/
+│   ├── web/       # React frontend
+│   └── api/       # Express backend
+├── screenshots/  # Application screenshots
+├── package.json
+└── README.md
+
+Getting Started
+
+Prerequisites
+
+- Node.js 20.19 or later
+- npm
+- MongoDB Atlas account or MongoDB instance
+
+Installation
+
+1. Clone the repository:
+
+git clone https://github.com/Aniska-k/devtrack.git
+
+2. Navigate to the project:
+
+cd devtrack
+
+3. Install dependencies:
+
+npm install
+
+4. Configure the environment variables using the provided ".env.example" file in "apps/api".
+
+5. Start the development servers:
+
+npm run dev
+
+Build
+
+To build the application:
+
+npm run build
+
+Screenshots
+
+Application screenshots are available in the ""screenshots"" (screenshots/) folder.
+
+Deployment
+
+The application is deployed using:
+
+- Vercel – Frontend hosting
+- Render – Backend hosting
+- MongoDB Atlas – Database hosting
+
+Author
+
+Aniska K
+
+B.Tech Information Technology Student
+
+GitHub: "Aniska-k" (https://github.com/Aniska-k)
+
+---
+
+Built with React, Node.js, Express, and MongoDB.
